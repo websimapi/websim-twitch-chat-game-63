@@ -398,3 +398,91 @@
 .asset-gen-spacer {
     flex: 1;
 }
+
+/* Mobile responsiveness for asset manager */
+@media (max-width: 768px) {
+    .generated-assets-wheel {
+        margin-bottom: 10px;
+        padding: 8px 10px;
+    }
+
+    .generated-assets-strip {
+        gap: 8px;
+        padding: 4px 0;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .generated-asset-item {
+        width: 52px;
+        height: 52px;
+    }
+
+    .asset-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .asset-preview {
+        width: 72px;
+        height: 72px;
+        margin-bottom: 4px;
+    }
+
+    .asset-info h4 {
+        font-size: 14px;
+    }
+
+    .asset-info .status {
+        font-size: 12px;
+    }
+
+    .asset-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .upload-btn,
+    .generate-btn,
+    .reset-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        font-size: 13px;
+        padding: 8px 6px;
+    }
+
+    .asset-gen-modal {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 8px;
+        padding: 12px;
+    }
+
+    .asset-gen-body {
+        gap: 6px;
+    }
+
+    .asset-gen-preview-container {
+        height: 120px;
+    }
+
+    .asset-gen-footer {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .asset-gen-generate-btn,
+    .asset-gen-accept-btn,
+    .asset-gen-decline-btn,
+    .asset-gen-delete-btn {
+        flex: 1 1 calc(50% - 6px);
+        font-size: 13px;
+        padding: 8px 6px;
+    }
+
+    .asset-gen-spacer {
+        display: none;
+    }
+}
