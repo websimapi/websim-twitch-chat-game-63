@@ -61,6 +61,11 @@ export class Game {
         this.lastTouchX = 0;
         this.lastTouchY = 0;
 
+        // NEW: pinch zoom state for touch (mobile)
+        this.isPinching = false;
+        this.initialPinchDistance = 0;
+        this.initialZoom = this.camera.zoom;
+
         setEnergyCooldown(this.settings.energy.chat_cooldown_seconds);
 
         this.resize();
@@ -106,11 +111,34 @@ export class Game {
                 this.isTouchDragging = true;
                 this.lastTouchX = touch.clientX;
                 this.lastTouchY = touch.clientY;
+                this.isPinching = false; // reset pinch state if any
+                e.preventDefault();
+            } else if (e.touches.length === 2) {
+                // Start pinch zoom
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                this.initialPinchDistance = Math.hypot(dx, dy) || 1;
+                this.initialZoom = this.camera.zoom;
+                this.isPinching = true;
+                this.isTouchDragging = false; // disable rotate while pinching
                 e.preventDefault();
             }
         }, { passive: false });
 
         this.container.addEventListener('touchmove', (e) => {
+            if (this.isPinching && e.touches.length === 2) {
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                const currentDistance = Math.hypot(dx, dy) || 1;
+                const scale = currentDistance / this.initialPinchDistance;
+
+                // Inverse scale for zoom (pinch in to zoom in)
+                const targetZoom = this.initialZoom / scale;
+                this.camera.zoom = Math.max(this.camera.minZoom, Math.min(this.camera.maxZoom, targetZoom));
+                e.preventDefault();
+                return;
+            }
+
             if (!this.isTouchDragging || e.touches.length !== 1) return;
             const touch = e.touches[0];
             const dxPixels = touch.clientX - this.lastTouchX;
@@ -121,12 +149,16 @@ export class Game {
             e.preventDefault();
         }, { passive: false });
 
-        this.container.addEventListener('touchend', () => {
-            this.isTouchDragging = false;
+        this.container.addEventListener('touchend', (e) => {
+            if (e.touches.length === 0) {
+                this.isTouchDragging = false;
+                this.isPinching = false;
+            }
         });
 
         this.container.addEventListener('touchcancel', () => {
             this.isTouchDragging = false;
+            this.isPinching = false;
         });
 
         this.saveInterval = setInterval(async () => {

@@ -61,6 +61,11 @@ export class LiveViewRenderer {
         this.lastTouchX = 0;
         this.lastTouchY = 0;
 
+        // NEW: pinch zoom state for touch (mobile)
+        this.isPinching = false;
+        this.initialPinchDistance = 0;
+        this.initialZoom = this.mockGame.camera.zoom;
+
         // Handle resizing
         this.resizeObserver = new ResizeObserver(() => {
             if (this.renderer && this.renderer.resize) {
@@ -114,11 +119,31 @@ export class LiveViewRenderer {
                 this.isTouchDragging = true;
                 this.lastTouchX = touch.clientX;
                 this.lastTouchY = touch.clientY;
+                this.isPinching = false; // reset pinch
+                e.preventDefault();
+            } else if (e.touches.length === 2) {
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                this.initialPinchDistance = Math.hypot(dx, dy) || 1;
+                this.initialZoom = this.mockGame.camera.zoom;
+                this.isPinching = true;
+                this.isTouchDragging = false;
                 e.preventDefault();
             }
         }, { passive: false });
 
         this.container.addEventListener('touchmove', (e) => {
+            if (this.isPinching && e.touches.length === 2) {
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                const currentDistance = Math.hypot(dx, dy) || 1;
+                const scale = currentDistance / this.initialPinchDistance;
+                const targetZoom = this.initialZoom / scale;
+                this.mockGame.camera.zoom = Math.max(5, Math.min(60, targetZoom));
+                e.preventDefault();
+                return;
+            }
+
             if (!this.isTouchDragging || e.touches.length !== 1) return;
             const touch = e.touches[0];
             const dxPixels = touch.clientX - this.lastTouchX;
@@ -130,12 +155,16 @@ export class LiveViewRenderer {
             e.preventDefault();
         }, { passive: false });
 
-        this.container.addEventListener('touchend', () => {
-            this.isTouchDragging = false;
+        this.container.addEventListener('touchend', (e) => {
+            if (e.touches.length === 0) {
+                this.isTouchDragging = false;
+                this.isPinching = false;
+            }
         });
 
         this.container.addEventListener('touchcancel', () => {
             this.isTouchDragging = false;
+            this.isPinching = false;
         });
     }
 
