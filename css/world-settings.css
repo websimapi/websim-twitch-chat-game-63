@@ -376,30 +376,28 @@
     background-color: #45a049;
 }
 
-/* Mobile responsiveness for world settings & general layout */
+/* --- Mobile / small-screen layout tweaks --- */
+
 @media (max-width: 768px) {
     #world-settings-container {
-        padding: 12px 12px 16px 12px;
-        margin-top: 10px;
         max-width: 100%;
+        padding: 12px 12px 16px 12px;
+        margin-top: 8px;
         border-radius: 0;
-        border-left: none;
-        border-right: none;
         height: 100%;
-        box-sizing: border-box;
         overflow-y: auto;
     }
 
     .settings-tabs {
+        margin-bottom: 10px;
         overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
     }
 
     .settings-tab {
-        flex: 1 0 auto;
-        font-size: 14px;
         padding: 8px 12px;
+        font-size: 14px;
         white-space: nowrap;
+        flex: 0 0 auto;
     }
 
     .settings-grid {
@@ -412,39 +410,8 @@
         gap: 16px;
     }
 
-    .setting-item {
-        flex-wrap: wrap;
-        align-items: flex-start;
-    }
-
-    .setting-item label {
-        font-size: 14px;
-    }
-
-    .world-name-input,
-    #admin-input,
-    .rate-grid input {
-        font-size: 14px;
-        padding: 6px 8px;
-    }
-
-    .rate-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .settings-section.delete-section {
-        max-width: 100%;
-    }
-
-    .delete-input-group {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    #delete-world-btn {
-        width: 100%;
-        padding: 10px 0;
+    .settings-section {
+        gap: 8px;
     }
 
     .regen-buttons {
@@ -453,23 +420,73 @@
 
     .regen-btn {
         width: 100%;
-        padding: 10px 0;
+        box-sizing: border-box;
+        padding: 8px 10px;
+    }
+
+    .admin-input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #admin-input,
+    #add-admin-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .rate-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .rate-item label {
+        font-size: 12px;
+    }
+
+    .settings-section.delete-section {
+        max-width: 100%;
+    }
+
+    .delete-input-group {
+        flex-direction: column;
+    }
+
+    #delete-world-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .asset-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .asset-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .asset-actions .upload-btn,
+    .asset-actions .generate-btn,
+    .asset-actions .reset-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        min-width: 0;
     }
 
     .settings-footer {
-        position: sticky;
-        bottom: 0;
-        background-color: #2a2a2a;
-        padding-top: 10px;
+        text-align: center;
         padding-bottom: 8px;
-        margin-top: 10px;
-        text-align: right;
     }
 
     #play-btn {
         position: static;
         width: 100%;
-        padding: 12px 0;
+        box-sizing: border-box;
+        margin-top: 8px;
         font-size: 16px;
+        padding: 10px 16px;
     }
 }
